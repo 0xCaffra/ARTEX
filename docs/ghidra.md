@@ -2,7 +2,7 @@
 
 ARTEX can analyze native binaries with a self-hosted Ghidra sidecar: the agent uploads an artifact from its run directory, waits for `analyzeHeadless` to finish, then decompiles functions, reads strings and imports, and ranks the attack surface. The sidecar analyzes the file; it never executes it.
 
-This is an optional service. Without it ARTEX runs exactly as before: the `ghidra_*` tools stay in the catalog but answer "Ghidra is not configured", and the `ghidra` skill tells the agent to continue with the tools it has.
+This is an optional service. Without it ARTEX runs exactly as before: the `ghidra_*` tools stay in the catalog but answer "Ghidra is not configured", and the agent continues with the tools it has.
 
 ## Enabling it
 
@@ -62,8 +62,6 @@ The attack-surface score is a review prior, not a verdict: it orders what to rea
 3. Poll `ghidra_job` until a terminal state. A repeated upload of the same bytes is deduplicated by SHA-256: the sidecar answers `cache_hit` with `reused_job_id`, and the client reports that id as `job_id`.
 4. Start with `ghidra_attack_surface` (`band: critical`, then `high`) and `ghidra_strings`, decompile the candidates, then widen.
 5. Record what is learned as facts, citing the job id and address.
-
-The full playbook is `skills/ghidra/SKILL.md`.
 
 ## Resource use
 

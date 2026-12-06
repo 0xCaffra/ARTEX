@@ -542,9 +542,9 @@ Legacy SSE servers usually establish the event stream with `GET /sse` and receiv
 
 ### Optional: Ghidra static binary analysis
 
-An optional sidecar adds Ghidra's `analyzeHeadless` behind the built-in `ghidra_*` tools and the
-`ghidra` skill: upload a binary from the run directory, poll the analysis, then decompile functions,
-list strings and rank the attack surface. Binaries are analyzed, never executed.
+An optional sidecar adds Ghidra's `analyzeHeadless` behind the built-in `ghidra_*` tools: upload a
+binary from the run directory, poll the analysis, then decompile functions, list strings and rank
+the attack surface. Binaries are analyzed, never executed.
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.ghidra.yml up -d
